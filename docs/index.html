@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run a Python workflow locally with YAML | PLynx</title>
+  <meta name="description" content="Turn a text file into Markdown release notes with three Python operations. Run the YAML workflow locally and see which steps PLynx reuses when you change the title.">
+  <link rel="canonical" href="https://plynx.com/docs/">
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../landing/workflows.css">
+  <meta property="og:site_name" content="PLynx">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://plynx.com/docs/">
+  <meta property="og:title" content="Run a Python workflow locally with YAML">
+  <meta property="og:description" content="Build release notes from a text file and see which steps PLynx reuses when you edit the title.">
+  <meta property="og:image" content="https://plynx.com/landing/images/release-notes-stepper.png">
+  <meta property="og:image:alt" content="A release notes workflow in the PLynx browser interface">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <header class="wrap">
+    <a href="../"><img src="../landing/images/footer__logo.svg" alt="PLynx home" width="132" height="36"></a>
+    <nav aria-label="Main">
+      <a href="../#examples">Examples</a>
+      <a href="https://github.com/plynx-team/plynx#documentation">Docs</a>
+      <a class="repo" href="https://github.com/plynx-team/plynx">GitHub</a>
+    </nav>
+  </header>
+  <main class="wrap guide">
+    <h1>Run a Python workflow locally with YAML</h1>
+    <p>Turn a text file into Markdown release notes. Then change the title and see which steps PLynx runs again. All three Python operations come with PLynx.</p>
+
+    <h2>Create a workspace</h2>
+    <p>With <a href="https://docs.astral.sh/uv/">uv</a> and Python 3.11 or later installed, run these commands in a terminal.</p>
+    <pre><code>uv tool install plynx
+mkdir release-notes
+cd release-notes
+plynx init</code></pre>
+    <p>Save the following text as <code>changes.txt</code> in the <code>release-notes</code> directory.</p>
+    <pre><code>- Added CSV export.
+- Fixed duplicate rows.</code></pre>
+
+    <h2>Connect the steps</h2>
+    <p>Save this workflow as <code>workflows/notes.yaml</code>. Each <code>op</code> names a Python operation. The reference <code>$read.text</code> passes the text from the first step to the second.</p>
+    <pre><code>version: 1
+name: Release notes
+nodes:
+  read:
+    op: standard_io/demo:ReadText
+    inputs:
+      path: changes.txt
+  heading:
+    op: standard_io/text:Concat
+    inputs:
+      a: "# Release notes\n\n"
+      b: $read.text
+  save:
+    op: standard_io/demo:WriteText
+    inputs:
+      text: $heading.text
+      filename: notes.md</code></pre>
+
+    <h2>Run the workflow twice</h2>
+    <p>From <code>release-notes</code>, check the wiring and run the workflow.</p>
+    <pre><code>plynx validate workflows/notes.yaml
+plynx run workflows/notes.yaml</code></pre>
+    <p>In <code>workflows/notes.yaml</code>, change the heading to <code>a: "# Version 1.0\n\n"</code>. Save the file and run the same command again.</p>
+    <pre><code>plynx run workflows/notes.yaml</code></pre>
+
+    <h2>Inspect the results</h2>
+    <p>Run <code>plynx ui</code> and open the second run. The input file stayed the same, so PLynx reused the result of <code>read</code>. The new title changed the inputs to <code>heading</code> and then <code>save</code>, so both ran again.</p>
+    <p>Open the <code>file</code> output of <code>save</code> to see <code>notes.md</code>. PLynx stores it with the run. The first run still has the original title.</p>
+    <p><a href="https://github.com/plynx-team/plynx/blob/main/docs/guides/create_workflow.md">Add inputs and approval stages</a> or <a href="https://github.com/plynx-team/plynx/blob/main/docs/guides/author_pack.md">write your own Python operation</a>.</p>
+  </main>
+</body>
+</html>

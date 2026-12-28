@@ -1,30 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 440" fill="none">
   <style>
-    /* Make a single pass along the two branches, then leave the graph still. */
     .signal { opacity: 0; }
+    /* Each branch moves for 2.56s of the same 32s loop. Stagger the starts to keep the gaps quiet. */
     #trace:target .signal {
-      stroke-dasharray: 5 100;
-      animation: trace 3.6s ease-in-out .15s;
+      stroke-dasharray: 4 100;
+      animation: pulse 32s linear var(--delay) infinite;
     }
-    #trace:target .right { animation-delay: .65s; }
-    @keyframes trace {
-      from { stroke-dashoffset: 5; opacity: 0; }
-      30%, 60% { opacity: .8; }
-      to { stroke-dashoffset: -100; opacity: 0; }
+    @keyframes pulse {
+      0% { stroke-dashoffset: 4; opacity: 0; }
+      2%, 5% { opacity: .7; }
+      8%, 100% { stroke-dashoffset: -100; opacity: 0; }
     }
   </style>
-  <defs>
-    <path id="left" pathLength="100" d="M0 110h70c72 0 62 126 147 126h34c108 0 52 204 181 204"/>
-    <path id="right" pathLength="100" d="M1440 89h-58c-90 0-62 124-159 124h-37c-95 0-35 227-162 227"/>
-  </defs>
   <g stroke="#305993" stroke-width="1.5">
-    <use href="#left"/>
-    <use href="#right"/>
-    <path d="M0 311h86c64 0 68-75 131-75M1440 306h-60c-77 0-71-93-157-93"/>
+    <path id="upper-left" pathLength="100" d="M0 110h70c72 0 62 126 147 126h34c108 0 52 204 181 204"/>
+    <path id="lower-left" pathLength="100" d="M0 311h86c64 0 68-75 131-75h34c108 0 52 204 181 204"/>
+    <path id="upper-right" pathLength="100" d="M1440 89h-58c-90 0-62 124-159 124h-37c-95 0-35 227-162 227"/>
+    <path id="lower-right" pathLength="100" d="M1440 306h-60c-77 0-71-93-157-93h-37c-95 0-35 227-162 227"/>
   </g>
   <g id="trace" stroke="#89d6ff" stroke-width="2" stroke-linecap="round">
-    <use href="#left" class="signal"/>
-    <use href="#right" class="signal right"/>
+    <use href="#upper-left" class="signal" style="--delay: .4s"/>
+    <use href="#lower-right" class="signal" style="--delay: 8s"/>
+    <use href="#upper-right" class="signal" style="--delay: 17.5s"/>
+    <use href="#lower-left" class="signal" style="--delay: 24.5s"/>
   </g>
   <g stroke="#528ff0" stroke-width="2" fill="#0d1c35">
     <circle cx="70" cy="110" r="5"/><circle cx="86" cy="311" r="5"/>
