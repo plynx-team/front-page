@@ -1,15 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 440" fill="none">
-  <g stroke="#95bafa" stroke-width="1.5">
-    <path d="M0 110h70c72 0 62 126 147 126h34c108 0 52 204 181 204"/>
-    <path d="M0 311h86c64 0 68-75 131-75M1440 89h-58c-90 0-62 124-159 124h-37c-95 0-35 227-162 227"/>
-    <path d="M1440 306h-60c-77 0-71-93-157-93"/>
+  <style>
+    /* Make a single pass along the two branches, then leave the graph still. */
+    .signal { opacity: 0; }
+    #trace:target .signal {
+      stroke-dasharray: 5 100;
+      animation: trace 3.6s ease-in-out .15s;
+    }
+    #trace:target .right { animation-delay: .65s; }
+    @keyframes trace {
+      from { stroke-dashoffset: 5; opacity: 0; }
+      30%, 60% { opacity: .8; }
+      to { stroke-dashoffset: -100; opacity: 0; }
+    }
+  </style>
+  <defs>
+    <path id="left" pathLength="100" d="M0 110h70c72 0 62 126 147 126h34c108 0 52 204 181 204"/>
+    <path id="right" pathLength="100" d="M1440 89h-58c-90 0-62 124-159 124h-37c-95 0-35 227-162 227"/>
+  </defs>
+  <g stroke="#305993" stroke-width="1.5">
+    <use href="#left"/>
+    <use href="#right"/>
+    <path d="M0 311h86c64 0 68-75 131-75M1440 306h-60c-77 0-71-93-157-93"/>
   </g>
-  <g stroke="#6e9ff9" stroke-width="2" fill="white">
+  <g id="trace" stroke="#89d6ff" stroke-width="2" stroke-linecap="round">
+    <use href="#left" class="signal"/>
+    <use href="#right" class="signal right"/>
+  </g>
+  <g stroke="#528ff0" stroke-width="2" fill="#0d1c35">
     <circle cx="70" cy="110" r="5"/><circle cx="86" cy="311" r="5"/>
     <circle cx="217" cy="236" r="7"/><circle cx="1223" cy="213" r="7"/>
     <circle cx="1382" cy="89" r="5"/><circle cx="1380" cy="306" r="5"/>
   </g>
-  <g fill="#2766ee">
+  <g fill="#95deff">
     <circle cx="217" cy="236" r="3.5"/><circle cx="1223" cy="213" r="3.5"/>
   </g>
 </svg>
